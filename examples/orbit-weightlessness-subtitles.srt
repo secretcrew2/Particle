@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:05,000
+Earth's gravity is still pulling strongly on astronauts in orbit.
+
+2
+00:00:05,000 --> 00:00:11,000
+The space station is constantly falling toward Earth.
+
+3
+00:00:11,000 --> 00:00:17,000
+Its sideways speed makes it keep missing the planet.
+
+4
+00:00:17,000 --> 00:00:21,000
+The astronauts fall alongside the station at the same rate.
+
+5
+00:00:21,000 --> 00:00:24,000
+With no floor pushing up on them, they feel weightless.

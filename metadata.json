@@ -1,0 +1,6 @@
+{
+  "name": "FrameScript Studio",
+  "description": "Video compiler and frame-accurate preview studio for JSON/MJS scene timelines, SRT subtitles, and voiceover audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

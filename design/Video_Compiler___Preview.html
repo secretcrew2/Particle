@@ -1,0 +1,942 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FrameScript Studio — Video Compiler &amp; Preview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3581fea60b490561===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF0FF',
+        'light-on-secondary-container': '#002A78',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1A1C1C',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F3F3F4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F8F9',
+        'light-surface-container': '#F3F3F4',
+        'light-surface-container-high': '#EEEEEE',
+        'light-surface-container-highest': '#E2E2E2',
+        'light-on-surface': '#1A1C1C',
+        'light-on-surface-variant': '#47464B',
+        'light-outline': '#77767B',
+        'light-outline-variant': '#E2E2E2',
+        'light-inverse-surface': '#1A1C1C',
+        'light-inverse-on-surface': '#FFFFFF',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#1A1C1C',
+        'dark-primary-container': '#2F3131',
+        'dark-on-primary-container': '#E2E2E2',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#003EA8',
+        'dark-on-secondary-container': '#EEF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121414',
+        'dark-on-background': '#E2E2E2',
+        'dark-surface': '#121414',
+        'dark-surface-dim': '#0C0F0F',
+        'dark-surface-bright': '#282A2B',
+        'dark-surface-container-lowest': '#0C0F0F',
+        'dark-surface-container-low': '#1A1C1C',
+        'dark-surface-container': '#1E2020',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333535',
+        'dark-on-surface': '#E2E2E2',
+        'dark-on-surface-variant': '#C8C5CB',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#2F3131',
+        'dark-inverse-surface': '#F9F9F9',
+        'dark-inverse-on-surface': '#1A1C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top Studio Header -->
+    <header class="border-b border-light-outline-variant bg-light-surface px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">movie_edit</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-light-on-surface">FrameScript</span>
+            <span class="font-code text-code-sm text-light-outline">product-walkthrough.fscript</span>
+          </div>
+        </div>
+
+        <span class="h-5 w-px bg-light-outline-variant hidden sm:inline-block" aria-hidden="true"></span>
+
+        <!-- COMPONENT: badge-success -->
+        <span id="compile-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-success border border-light-outline-variant">
+          <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+          <span id="compile-status-text" class="font-label text-label-sm" data-design-text-token="label-sm">Compiled</span>
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <!-- Compiler Target Selector -->
+        <div class="flex items-center gap-gutter-sm mr-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Compiler</span>
+          <div role="group" aria-label="Compiler target" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container">
+            <button id="btn-type-16-9" type="button" aria-pressed="true" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant font-code text-code-sm tabular-nums transition-colors duration-state-change ease-state-change">
+              Positron · 16:9
+            </button>
+            <button id="btn-type-9-16" type="button" aria-pressed="false" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-code text-code-sm tabular-nums transition-colors duration-state-change ease-state-change">
+              Neutrino · 9:16
+            </button>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-secondary -->
+        <button id="btn-validate" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Validate</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="btn-compile" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_circle</span>
+          <span id="btn-compile-label" class="font-label text-label-lg" data-design-text-token="label-lg">Compile &amp; Render</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace: Left Authoring (JSON/MJS, SRT, Voiceover) + Right Video Preview -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left Column: Scene Editor, SRT Editor, JSON Script Editor, Voiceover Upload -->
+      <section class="lg:col-span-6 flex flex-col border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface" aria-label="Source Editors and Voiceover">
+
+        <!-- Editor Tab Bar -->
+        <div class="px-gutter-lg py-gutter-sm border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm bg-light-surface">
+          <!-- COMPONENT: tabs-with-icon -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Source editors" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container">
+              <button role="tab" id="tab-json" type="button" aria-selected="true" aria-controls="panel-json" tabindex="0" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">data_object</span>
+                <span id="tab-scene-label" class="font-label text-label-lg" data-design-text-token="label-lg">scene.mjs</span>
+              </button>
+              <button role="tab" id="tab-srt" type="button" aria-selected="false" aria-controls="panel-srt" tabindex="-1" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">subtitles</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">SRT Editor</span>
+              </button>
+              <button role="tab" id="tab-script" type="button" aria-selected="false" aria-controls="panel-script" tabindex="-1" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">code</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">JSON Script Editor</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: badge-numeric -->
+            <span id="editor-meta-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant tabular-nums">
+              <span id="editor-meta-text" class="font-label text-label-sm" data-design-text-token="label-sm">3 scenes · Valid</span>
+            </span>
+            <button id="btn-format" type="button" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              Format
+            </button>
+          </div>
+        </div>
+
+        <!-- JSON Editor Panel -->
+        <div id="panel-json" role="tabpanel" aria-labelledby="tab-json" tabindex="0" class="flex-1 flex min-h-[420px] bg-light-surface">
+          <div class="w-12 py-gutter-md bg-light-surface-container-low border-r border-light-outline-variant text-right pr-gutter-sm select-none font-code text-code-md text-light-outline tabular-nums" aria-hidden="true">
+            <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div><div>21</div><div>22</div>
+          </div>
+          <label for="json-input" class="sr-only">JSON Scene Configuration</label>
+          <textarea id="json-input" spellcheck="false" class="flex-1 w-full p-gutter-md bg-light-surface text-light-on-surface font-code text-code-md border-0 focus:ring-0 resize-none">export default {
+  compiler: &#34;positron&#34;,
+  aspect: &#34;16:9&#34;,
+  resolution: &#34;1920x1080&#34;,
+  fps: 30,
+  background: &#34;#FFFFFF&#34;,
+  scenes: [
+    {
+      id: &#34;intro&#34;,
+      start: 0.0,
+      duration: 4.8,
+      title: &#34;Compile JSON &amp; SRT into Video&#34;,
+      subtitle: &#34;Deterministic rendering in seconds&#34;
+    },
+    {
+      id: &#34;workflow&#34;,
+      start: 4.8,
+      duration: 5.2,
+      title: &#34;Attach Any Voiceover Track&#34;,
+      subtitle: &#34;WAV, M4A, MP3 auto-aligned&#34;
+    },
+    {
+      id: &#34;export&#34;,
+      start: 10.0,
+      duration: 4.8,
+      title: &#34;Instant Frame-Accurate Preview&#34;,
+      subtitle: &#34;Ready for 1080p render&#34;
+    }
+  ]
+};</textarea>
+        </div>
+
+        <!-- SRT Editor Panel -->
+        <div id="panel-srt" role="tabpanel" aria-labelledby="tab-srt" tabindex="0" class="flex-1 flex min-h-[420px] bg-light-surface hidden">
+          <div class="w-12 py-gutter-md bg-light-surface-container-low border-r border-light-outline-variant text-right pr-gutter-sm select-none font-code text-code-md text-light-outline tabular-nums" aria-hidden="true">
+            <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div>
+          </div>
+          <label for="srt-input" class="sr-only">SRT Subtitles</label>
+          <textarea id="srt-input" spellcheck="false" class="flex-1 w-full p-gutter-md bg-light-surface text-light-on-surface font-code text-code-md border-0 focus:ring-0 resize-none">1
+00:00:00,200 --&gt; 00:00:03,600
+Write your scene timeline in clean, structured JSON.
+
+2
+00:00:03,800 --&gt; 00:00:07,400
+Sync timed SRT captions directly to your voiceover.
+
+3
+00:00:07,600 --&gt; 00:00:11,200
+Drop in WAV, M4A, or MP3 narration without transcoding.
+
+4
+00:00:11,400 --&gt; 00:00:14,800
+Compile and scrub every frame on the right.</textarea>
+        </div>
+
+        <!-- JSON Script Editor Panel -->
+        <div id="panel-script" role="tabpanel" aria-labelledby="tab-script" tabindex="0" class="flex-1 flex min-h-[420px] bg-light-surface hidden">
+          <div class="w-12 py-gutter-md bg-light-surface-container-low border-r border-light-outline-variant text-right pr-gutter-sm select-none font-code text-code-md text-light-outline tabular-nums" aria-hidden="true">
+            <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div><div>21</div><div>22</div>
+          </div>
+          <label for="script-input" class="sr-only">JSON Script</label>
+          <textarea id="script-input" spellcheck="false" class="flex-1 w-full p-gutter-md bg-light-surface text-light-on-surface font-code text-code-md border-0 focus:ring-0 resize-none">{
+  &#34;scriptVersion&#34;: &#34;1.0&#34;,
+  &#34;voiceover&#34;: &#34;narration-v2.wav&#34;,
+  &#34;beats&#34;: [
+    {
+      &#34;sceneId&#34;: &#34;intro&#34;,
+      &#34;cue&#34;: 1,
+      &#34;transition&#34;: &#34;cut&#34;,
+      &#34;camera&#34;: { &#34;zoom&#34;: 1.0, &#34;pan&#34;: &#34;center&#34; },
+      &#34;narration&#34;: &#34;Write your scene timeline in clean, structured JSON.&#34;
+    },
+    {
+      &#34;sceneId&#34;: &#34;workflow&#34;,
+      &#34;cue&#34;: 2,
+      &#34;transition&#34;: &#34;crossfade-150ms&#34;,
+      &#34;camera&#34;: { &#34;zoom&#34;: 1.05, &#34;pan&#34;: &#34;left-to-center&#34; },
+      &#34;narration&#34;: &#34;Sync timed SRT captions directly to your voiceover.&#34;
+    },
+    {
+      &#34;sceneId&#34;: &#34;export&#34;,
+      &#34;cue&#34;: 4,
+      &#34;transition&#34;: &#34;cut&#34;,
+      &#34;camera&#34;: { &#34;zoom&#34;: 1.0, &#34;pan&#34;: &#34;center&#34; },
+      &#34;narration&#34;: &#34;Compile and scrub every frame on the right.&#34;
+    }
+  ]
+}</textarea>
+        </div>
+
+        <!-- Persistent Voiceover Upload Strip -->
+        <div class="border-t border-light-outline-variant bg-light-surface-container-low px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-surface">Voiceover Audio</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">WAV, M4A, MP3, OGG, FLAC, or any audio type</span>
+            </div>
+
+            <div>
+              <input id="voiceover-file" type="file" accept="audio/*" class="sr-only">
+              <!-- COMPONENT: button-with-icon -->
+              <label for="voiceover-file" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" tabindex="0" class="cursor-pointer inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">upload_file</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Upload Voiceover</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Attached Audio Track Card -->
+          <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-secondary-container text-light-on-secondary-container shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span id="audio-file-name" class="font-code text-code-sm text-light-on-surface truncate">narration-v2.wav</span>
+                <span id="audio-file-meta" class="font-body text-body-sm text-light-outline tabular-nums">14.8s · 48 kHz · Ready</span>
+              </div>
+            </div>
+
+            <!-- Minimalist Waveform Preview -->
+            <div class="hidden sm:flex items-center gap-gutter-xs h-6 px-gutter-sm" aria-hidden="true">
+              <span class="w-1 h-2 bg-light-outline-variant rounded-full"></span>
+              <span class="w-1 h-4 bg-light-secondary rounded-full"></span>
+              <span class="w-1 h-5 bg-light-secondary rounded-full"></span>
+              <span class="w-1 h-3 bg-light-secondary rounded-full"></span>
+              <span class="w-1 h-6 bg-light-secondary rounded-full"></span>
+              <span class="w-1 h-4 bg-light-secondary rounded-full"></span>
+              <span class="w-1 h-2 bg-light-outline-variant rounded-full"></span>
+              <span class="w-1 h-5 bg-light-secondary rounded-full"></span>
+              <span class="w-1 h-3 bg-light-secondary rounded-full"></span>
+              <span class="w-1 h-4 bg-light-secondary rounded-full"></span>
+              <span class="w-1 h-2 bg-light-outline-variant rounded-full"></span>
+              <span class="w-1 h-5 bg-light-secondary rounded-full"></span>
+              <span class="w-1 h-3 bg-light-outline-variant rounded-full"></span>
+              <span class="w-1 h-2 bg-light-outline-variant rounded-full"></span>
+            </div>
+
+            <button id="btn-clear-audio" type="button" aria-label="Remove voiceover file" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-outline hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Video Preview Stage, Transport & Timeline -->
+      <section class="lg:col-span-6 flex flex-col bg-light-surface" aria-label="Video Preview">
+
+        <!-- Preview Header -->
+        <div class="px-gutter-lg py-gutter-sm border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 class="font-title text-title-md text-light-on-surface">Video Preview</h1>
+            <span id="preview-resolution" class="font-code text-code-sm text-light-outline tabular-nums">1920×1080 · 30 fps</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <!-- Preview Mode: Preview Video or Snapshots -->
+            <div role="group" aria-label="Preview mode" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container">
+              <button id="btn-mode-video" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[15px] text-light-secondary" aria-hidden="true">smart_display</span>
+                <span>Preview Video</span>
+              </button>
+              <button id="btn-mode-snapshots" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">photo_library</span>
+                <span>Snapshots</span>
+              </button>
+            </div>
+
+            <button id="btn-toggle-captions" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[15px] text-light-secondary" aria-hidden="true">closed_caption</span>
+              <span>Captions On</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Video Canvas Mat -->
+        <div class="flex-1 p-gutter-lg bg-light-surface-container-low flex flex-col justify-center gap-gutter-md">
+          <!-- Preview Video View -->
+          <div id="video-view" class="flex flex-col gap-gutter-md">
+            <div id="preview-frame" class="w-full aspect-video rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between p-gutter-xl relative overflow-hidden">
+
+              <!-- Top Frame Metadata -->
+              <div class="flex items-center justify-between">
+                <span id="preview-scene-pill" class="font-code text-code-sm text-light-secondary bg-light-secondary-container px-gutter-sm py-gutter-xs rounded-sm">
+                  scene: intro
+                </span>
+                <span id="preview-frame-counter" class="font-code text-code-sm text-light-outline tabular-nums">
+                  frame 0126 / 0444
+                </span>
+              </div>
+
+              <!-- Rendered Scene Content -->
+              <div class="my-auto flex flex-col items-center text-center gap-gutter-sm max-w-md mx-auto">
+                <h2 id="preview-title" class="font-headline text-headline-lg text-light-on-surface text-balance">
+                  Compile JSON &amp; SRT into Video
+                </h2>
+                <p id="preview-subtitle" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Deterministic rendering in seconds
+                </p>
+              </div>
+
+              <!-- Live SRT Caption Overlay -->
+              <div id="preview-caption-box" class="mx-auto max-w-lg text-center px-gutter-md py-gutter-sm rounded bg-light-inverse-surface text-light-inverse-on-surface">
+                <p id="preview-caption-text" class="font-body text-body-md">
+                  Sync timed SRT captions directly to your voiceover.
+                </p>
+              </div>
+            </div>
+
+          <!-- Transport Controls & Scrubber -->
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="flex items-center gap-gutter-xs">
+                <!-- COMPONENT: button-icon -->
+                <button id="btn-play-pause" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Play preview" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+                  <span id="icon-play-pause" class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+                </button>
+                <button id="btn-restart" type="button" aria-label="Restart preview" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>
+                </button>
+              </div>
+
+              <span id="timecode-display" class="font-code text-code-sm text-light-on-surface tabular-nums shrink-0">
+                00:04.2 / 00:14.8
+              </span>
+
+              <label for="timeline-scrubber" class="sr-only">Seek timeline</label>
+              <input id="timeline-scrubber" type="range" min="0" max="14.8" step="0.1" value="4.2" class="flex-1 accent-light-secondary cursor-pointer">
+
+              <button id="btn-mute" type="button" aria-label="Toggle audio mute" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span id="icon-mute" class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+              </button>
+            </div>
+
+            <!-- Minimalist Multi-Track Timeline Strip -->
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+              <div class="grid grid-cols-12 items-center gap-gutter-xs">
+                <span class="col-span-2 font-code text-code-sm text-light-outline">Scenes</span>
+                <div class="col-span-10 grid grid-cols-3 gap-gutter-xs">
+                  <div class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-variant font-code text-code-sm text-light-on-surface truncate">intro</div>
+                  <div class="px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container border border-light-secondary font-code text-code-sm text-light-on-secondary-container truncate">workflow</div>
+                  <div class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-variant font-code text-code-sm text-light-on-surface truncate">export</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-gutter-xs">
+                <span class="col-span-2 font-code text-code-sm text-light-outline">Audio</span>
+                <div class="col-span-10 px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-code text-code-sm text-light-on-surface-variant truncate" id="timeline-audio-label">
+                  narration-v2.wav (00:00.0 – 00:14.8)
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <!-- Snapshots View -->
+          <div id="snapshots-view" class="hidden flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface">Rendered Frame Snapshots</span>
+              <span class="font-code text-code-sm text-light-outline tabular-nums">4 keyframes</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <button type="button" data-snapshot-time="0.0" class="snapshot-card text-left bg-light-surface border border-light-outline-variant hover:border-light-secondary rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                <div class="aspect-video rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col justify-between">
+                  <span class="font-code text-code-sm text-light-secondary">scene: intro</span>
+                  <span class="font-headline text-headline-sm text-light-on-surface text-center">Compile JSON &amp; SRT into Video</span>
+                  <span class="font-code text-code-sm text-light-outline text-right tabular-nums">00:00.0</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface">Frame 0000</span>
+                  <span class="font-code text-code-sm text-light-outline tabular-nums">00:00.0</span>
+                </div>
+              </button>
+
+              <button type="button" data-snapshot-time="4.8" class="snapshot-card text-left bg-light-surface border border-light-outline-variant hover:border-light-secondary rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                <div class="aspect-video rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col justify-between">
+                  <span class="font-code text-code-sm text-light-secondary">scene: workflow</span>
+                  <span class="font-headline text-headline-sm text-light-on-surface text-center">Attach Any Voiceover Track</span>
+                  <span class="font-code text-code-sm text-light-outline text-right tabular-nums">00:04.8</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface">Frame 0144</span>
+                  <span class="font-code text-code-sm text-light-outline tabular-nums">00:04.8</span>
+                </div>
+              </button>
+
+              <button type="button" data-snapshot-time="10.0" class="snapshot-card text-left bg-light-surface border border-light-outline-variant hover:border-light-secondary rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                <div class="aspect-video rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col justify-between">
+                  <span class="font-code text-code-sm text-light-secondary">scene: export</span>
+                  <span class="font-headline text-headline-sm text-light-on-surface text-center">Instant Frame-Accurate Preview</span>
+                  <span class="font-code text-code-sm text-light-outline text-right tabular-nums">00:10.0</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface">Frame 0300</span>
+                  <span class="font-code text-code-sm text-light-outline tabular-nums">00:10.0</span>
+                </div>
+              </button>
+
+              <button type="button" data-snapshot-time="14.2" class="snapshot-card text-left bg-light-surface border border-light-outline-variant hover:border-light-secondary rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                <div class="aspect-video rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col justify-between">
+                  <span class="font-code text-code-sm text-light-secondary">scene: export</span>
+                  <span class="font-headline text-headline-sm text-light-on-surface text-center">Ready for 1080p render</span>
+                  <span class="font-code text-code-sm text-light-outline text-right tabular-nums">00:14.2</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface">Frame 0426</span>
+                  <span class="font-code text-code-sm text-light-outline tabular-nums">00:14.2</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compiler & Renderer Output Footer -->
+        <footer class="border-t border-light-outline-variant bg-light-surface px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="font-code text-code-sm text-success shrink-0">[renderer]</span>
+            <span id="compiler-log" class="font-code text-code-sm text-light-on-surface-variant truncate tabular-nums">
+              Compiled 3 scenes, 4 SRT cues · 444 frames ready in 0.42s
+            </span>
+          </div>
+          <span class="font-code text-code-sm text-light-outline tabular-nums">H.264 · MP4</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabJson = document.getElementById('tab-json');
+      const tabSrt = document.getElementById('tab-srt');
+      const tabScript = document.getElementById('tab-script');
+      const panelJson = document.getElementById('panel-json');
+      const panelSrt = document.getElementById('panel-srt');
+      const panelScript = document.getElementById('panel-script');
+      const jsonInput = document.getElementById('json-input');
+      const srtInput = document.getElementById('srt-input');
+      const scriptInput = document.getElementById('script-input');
+      let currentTab = 'json';
+      const editorMetaText = document.getElementById('editor-meta-text');
+      const compileStatusText = document.getElementById('compile-status-text');
+      const compilerLog = document.getElementById('compiler-log');
+
+      const previewFrame = document.getElementById('preview-frame');
+      const previewResolution = document.getElementById('preview-resolution');
+      const btnType169 = document.getElementById('btn-type-16-9');
+      const btnType916 = document.getElementById('btn-type-9-16');
+      const previewTitle = document.getElementById('preview-title');
+      const previewSubtitle = document.getElementById('preview-subtitle');
+      const previewScenePill = document.getElementById('preview-scene-pill');
+      const previewFrameCounter = document.getElementById('preview-frame-counter');
+      const previewCaptionBox = document.getElementById('preview-caption-box');
+      const previewCaptionText = document.getElementById('preview-caption-text');
+
+      const scrubber = document.getElementById('timeline-scrubber');
+      const timecodeDisplay = document.getElementById('timecode-display');
+      const btnPlayPause = document.getElementById('btn-play-pause');
+      const iconPlayPause = document.getElementById('icon-play-pause');
+      const btnRestart = document.getElementById('btn-restart');
+      const btnToggleCaptions = document.getElementById('btn-toggle-captions');
+      const btnMute = document.getElementById('btn-mute');
+      const iconMute = document.getElementById('icon-mute');
+      const btnModeVideo = document.getElementById('btn-mode-video');
+      const btnModeSnapshots = document.getElementById('btn-mode-snapshots');
+      const videoView = document.getElementById('video-view');
+      const snapshotsView = document.getElementById('snapshots-view');
+
+      function setPreviewMode(mode) {
+        const isSnapshots = mode === 'snapshots';
+        btnModeVideo.setAttribute('aria-pressed', String(!isSnapshots));
+        btnModeSnapshots.setAttribute('aria-pressed', String(isSnapshots));
+
+        if (isSnapshots) {
+          btnModeSnapshots.classList.add('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          btnModeSnapshots.classList.remove('text-light-on-surface-variant');
+          btnModeSnapshots.querySelector('.material-symbols-outlined').classList.add('text-light-secondary');
+          btnModeVideo.classList.remove('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          btnModeVideo.classList.add('text-light-on-surface-variant');
+          btnModeVideo.querySelector('.material-symbols-outlined').classList.remove('text-light-secondary');
+          videoView.classList.add('hidden');
+          snapshotsView.classList.remove('hidden');
+          snapshotsView.classList.add('flex');
+        } else {
+          btnModeVideo.classList.add('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          btnModeVideo.classList.remove('text-light-on-surface-variant');
+          btnModeVideo.querySelector('.material-symbols-outlined').classList.add('text-light-secondary');
+          btnModeSnapshots.classList.remove('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          btnModeSnapshots.classList.add('text-light-on-surface-variant');
+          btnModeSnapshots.querySelector('.material-symbols-outlined').classList.remove('text-light-secondary');
+          snapshotsView.classList.add('hidden');
+          snapshotsView.classList.remove('flex');
+          videoView.classList.remove('hidden');
+        }
+      }
+
+      btnModeVideo.addEventListener('click', function () { setPreviewMode('video'); });
+      btnModeSnapshots.addEventListener('click', function () { setPreviewMode('snapshots'); });
+
+      document.querySelectorAll('.snapshot-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          const t = parseFloat(card.getAttribute('data-snapshot-time')) || 0;
+          scrubber.value = t.toFixed(1);
+          updatePreviewAtTime(t);
+          setPreviewMode('video');
+        });
+      });
+
+      const tabSceneLabel = document.getElementById('tab-scene-label');
+      let selectedCompiler = 'positron';
+      let sceneMjsBuffer = jsonInput.value;
+      let sceneJsonBuffer = JSON.stringify({
+        compiler: 'neutrino',
+        aspect: '9:16',
+        resolution: '1080x1920',
+        fps: 30,
+        background: '#FFFFFF',
+        scenes: [
+          {
+            id: 'intro',
+            start: 0.0,
+            duration: 4.8,
+            title: 'Compile JSON & SRT into Video',
+            subtitle: 'Deterministic rendering in seconds'
+          },
+          {
+            id: 'workflow',
+            start: 4.8,
+            duration: 5.2,
+            title: 'Attach Any Voiceover Track',
+            subtitle: 'WAV, M4A, MP3 auto-aligned'
+          },
+          {
+            id: 'export',
+            start: 10.0,
+            duration: 4.8,
+            title: 'Instant Frame-Accurate Preview',
+            subtitle: 'Ready for 1080p render'
+          }
+        ]
+      }, null, 2);
+
+      function setCompilerType(compiler, syncEditor) {
+        const nextCompiler = compiler === 'neutrino' ? 'neutrino' : 'positron';
+        const isNeutrino = nextCompiler === 'neutrino';
+
+        if (syncEditor && nextCompiler !== selectedCompiler) {
+          if (selectedCompiler === 'positron') {
+            sceneMjsBuffer = jsonInput.value;
+            jsonInput.value = sceneJsonBuffer;
+          } else {
+            sceneJsonBuffer = jsonInput.value;
+            jsonInput.value = sceneMjsBuffer;
+          }
+        }
+
+        selectedCompiler = nextCompiler;
+        btnType169.setAttribute('aria-pressed', String(!isNeutrino));
+        btnType916.setAttribute('aria-pressed', String(isNeutrino));
+
+        if (isNeutrino) {
+          btnType916.classList.add('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          btnType916.classList.remove('text-light-on-surface-variant');
+          btnType169.classList.remove('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          btnType169.classList.add('text-light-on-surface-variant');
+          tabSceneLabel.textContent = 'scene.json';
+          editorMetaText.textContent = '3 scenes · JSON';
+          compilerLog.textContent = 'Compiler: Neutrino (9:16 · scene.json)';
+        } else {
+          btnType169.classList.add('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          btnType169.classList.remove('text-light-on-surface-variant');
+          btnType916.classList.remove('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          btnType916.classList.add('text-light-on-surface-variant');
+          tabSceneLabel.textContent = 'scene.mjs';
+          editorMetaText.textContent = '3 scenes · MJS';
+          compilerLog.textContent = 'Compiler: Positron (16:9 · scene.mjs)';
+        }
+      }
+
+      btnType169.addEventListener('click', function () { setCompilerType('positron', true); });
+      btnType916.addEventListener('click', function () { setCompilerType('neutrino', true); });
+
+      const voiceoverInput = document.getElementById('voiceover-file');
+      const audioFileName = document.getElementById('audio-file-name');
+      const audioFileMeta = document.getElementById('audio-file-meta');
+      const timelineAudioLabel = document.getElementById('timeline-audio-label');
+      const btnClearAudio = document.getElementById('btn-clear-audio');
+
+      let isPlaying = false;
+      let playTimer = null;
+      let captionsVisible = true;
+      let isMuted = false;
+
+      function switchTab(active) {
+        currentTab = active;
+        const tabs = [
+          { key: 'json', tab: tabJson, panel: panelJson },
+          { key: 'srt', tab: tabSrt, panel: panelSrt },
+          { key: 'script', tab: tabScript, panel: panelScript }
+        ];
+        tabs.forEach(function (item) {
+          const isSelected = item.key === active;
+          item.tab.setAttribute('aria-selected', String(isSelected));
+          item.tab.tabIndex = isSelected ? 0 : -1;
+          if (isSelected) {
+            item.tab.classList.add('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+            item.tab.classList.remove('text-light-on-surface-variant');
+            item.panel.classList.remove('hidden');
+          } else {
+            item.tab.classList.remove('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+            item.tab.classList.add('text-light-on-surface-variant');
+            item.panel.classList.add('hidden');
+          }
+        });
+      }
+
+      tabJson.addEventListener('click', function () { switchTab('json'); });
+      tabSrt.addEventListener('click', function () { switchTab('srt'); });
+      tabScript.addEventListener('click', function () { switchTab('script'); });
+
+      function parseSrt(text) {
+        const blocks = text.trim().split(/\n\s*\n/);
+        const cues = [];
+        for (const block of blocks) {
+          const lines = block.split('\n').map(function (l) { return l.trim(); });
+          if (lines.length >= 3 && lines[1].includes('-->')) {
+            const parts = lines[1].split('-->');
+            cues.push({
+              start: srtTimeToSec(parts[0].trim()),
+              end: srtTimeToSec(parts[1].trim()),
+              text: lines.slice(2).join(' ')
+            });
+          }
+        }
+        return cues;
+      }
+
+      function srtTimeToSec(t) {
+        const m = t.match(/(\d+):(\d+):(\d+)[,.](\d+)/);
+        if (!m) return 0;
+        return parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60 + parseInt(m[3], 10) + parseInt(m[4], 10) / 1000;
+      }
+
+      function formatTime(sec) {
+        const mins = Math.floor(sec / 60);
+        const rem = (sec % 60).toFixed(1).padStart(4, '0');
+        return String(mins).padStart(2, '0') + ':' + rem;
+      }
+
+      function updatePreviewAtTime(t) {
+        const total = parseFloat(scrubber.max) || 14.8;
+        timecodeDisplay.textContent = formatTime(t) + ' / ' + formatTime(total);
+        const frame = Math.round(t * 30);
+        const totalFrames = Math.round(total * 30);
+        previewFrameCounter.textContent = 'frame ' + String(frame).padStart(4, '0') + ' / ' + String(totalFrames).padStart(4, '0');
+
+        try {
+          const data = JSON.parse(jsonInput.value);
+          const scenes = Array.isArray(data.scenes) ? data.scenes : [];
+          let activeScene = scenes[0];
+          for (const s of scenes) {
+            if (t >= (s.start || 0)) activeScene = s;
+          }
+          if (activeScene) {
+            previewScenePill.textContent = 'scene: ' + (activeScene.id || 'main');
+            previewTitle.textContent = activeScene.title || '';
+            previewSubtitle.textContent = activeScene.subtitle || '';
+          }
+        } catch (e) {
+          // Keep last valid scene frame
+        }
+
+        const cues = parseSrt(srtInput.value);
+        const activeCue = cues.find(function (c) { return t >= c.start && t <= c.end; });
+        previewCaptionText.textContent = activeCue ? activeCue.text : ' ';
+        if (!activeCue || !captionsVisible) {
+          previewCaptionBox.classList.add('hidden');
+        } else {
+          previewCaptionBox.classList.remove('hidden');
+        }
+      }
+
+      scrubber.addEventListener('input', function () {
+        updatePreviewAtTime(parseFloat(scrubber.value));
+      });
+
+      btnPlayPause.addEventListener('click', function () {
+        isPlaying = !isPlaying;
+        iconPlayPause.textContent = isPlaying ? 'pause' : 'play_arrow';
+        if (isPlaying) {
+          playTimer = setInterval(function () {
+            let next = parseFloat(scrubber.value) + 0.1;
+            if (next >= parseFloat(scrubber.max)) {
+              next = 0;
+            }
+            scrubber.value = next.toFixed(1);
+            updatePreviewAtTime(next);
+          }, 100);
+        } else {
+          clearInterval(playTimer);
+        }
+      });
+
+      btnRestart.addEventListener('click', function () {
+        scrubber.value = '0';
+        updatePreviewAtTime(0);
+      });
+
+      btnToggleCaptions.addEventListener('click', function () {
+        captionsVisible = !captionsVisible;
+        btnToggleCaptions.setAttribute('aria-pressed', String(captionsVisible));
+        btnToggleCaptions.querySelector('span:last-child').textContent = captionsVisible ? 'Captions On' : 'Captions Off';
+        updatePreviewAtTime(parseFloat(scrubber.value));
+      });
+
+      btnMute.addEventListener('click', function () {
+        isMuted = !isMuted;
+        iconMute.textContent = isMuted ? 'volume_off' : 'volume_up';
+      });
+
+      function validateSceneSource() {
+        if (selectedCompiler === 'positron') {
+          if (!jsonInput.value.includes('export default')) {
+            throw new Error('scene.mjs must export default scene config');
+          }
+          return { mode: 'MJS', count: 3 };
+        }
+        const parsed = JSON.parse(jsonInput.value);
+        return { mode: 'JSON', count: parsed.scenes ? parsed.scenes.length : 0 };
+      }
+
+      document.getElementById('btn-format').addEventListener('click', function () {
+        try {
+          if (currentTab === 'script') {
+            const parsedScript = JSON.parse(scriptInput.value);
+            scriptInput.value = JSON.stringify(parsedScript, null, 2);
+            editorMetaText.textContent = (parsedScript.beats ? parsedScript.beats.length : 0) + ' beats · Valid';
+          } else if (selectedCompiler === 'neutrino') {
+            const parsed = JSON.parse(jsonInput.value);
+            jsonInput.value = JSON.stringify(parsed, null, 2);
+            editorMetaText.textContent = (parsed.scenes ? parsed.scenes.length : 0) + ' scenes · JSON';
+          } else {
+            editorMetaText.textContent = '3 scenes · MJS';
+          }
+        } catch (e) {
+          editorMetaText.textContent = 'Syntax Error';
+        }
+      });
+
+      document.getElementById('btn-validate').addEventListener('click', function () {
+        try {
+          const sceneCheck = validateSceneSource();
+          const parsedScript = JSON.parse(scriptInput.value);
+          const cues = parseSrt(srtInput.value);
+          const compilerTag = selectedCompiler === 'positron' ? 'Positron (16:9)' : 'Neutrino (9:16)';
+          editorMetaText.textContent = sceneCheck.count + ' scenes · ' + sceneCheck.mode;
+          compilerLog.textContent = '[' + compilerTag + '] Validation passed: ' + sceneCheck.count + ' scenes, ' + (parsedScript.beats ? parsedScript.beats.length : 0) + ' script beats, ' + cues.length + ' SRT cues';
+        } catch (e) {
+          editorMetaText.textContent = 'Syntax Error';
+          compilerLog.textContent = 'Parse error: ' + e.message;
+        }
+      });
+
+      document.getElementById('btn-compile').addEventListener('click', function () {
+        try {
+          const sceneCheck = validateSceneSource();
+          const parsedScript = JSON.parse(scriptInput.value);
+          const cues = parseSrt(srtInput.value);
+          const compilerTag = selectedCompiler === 'positron' ? 'Positron · 16:9' : 'Neutrino · 9:16';
+          compileStatusText.textContent = 'Compiled';
+          compilerLog.textContent = '[' + compilerTag + '] Compiled ' + sceneCheck.count + ' scenes, ' + (parsedScript.beats ? parsedScript.beats.length : 0) + ' script beats, ' + cues.length + ' SRT cues · Render ready';
+          updatePreviewAtTime(parseFloat(scrubber.value));
+        } catch (e) {
+          compileStatusText.textContent = 'Error';
+          compilerLog.textContent = 'Compile failed: ' + e.message;
+        }
+      });
+
+      voiceoverInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        audioFileName.textContent = file.name;
+        const kb = Math.max(1, Math.round(file.size / 1024));
+        audioFileMeta.textContent = kb + ' KB · Attached';
+        timelineAudioLabel.textContent = file.name + ' (00:00.0 – 00:14.8)';
+      });
+
+      btnClearAudio.addEventListener('click', function () {
+        voiceoverInput.value = '';
+        audioFileName.textContent = 'No voiceover attached';
+        audioFileMeta.textContent = 'Upload .wav, .m4a, .mp3, or any audio file';
+        timelineAudioLabel.textContent = 'No audio track';
+      });
+
+      updatePreviewAtTime(4.2);
+    })();
+  </script>
+
+
+</body></html>

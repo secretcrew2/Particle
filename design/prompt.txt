@@ -1,0 +1,48 @@
+Build a full-stack local web application (React + Vite frontend and Node.js + Express backend) that compiles and previews HyperFrames videos on a solid dark background (#0b0b0f), showing only the pure video/composition preview with zero editor sidebars, timelines, file trees, or studio toolbars.
+1. Automatic Local Setup for neutrino and positron:
+
+
+Include a setup.mjs script (and trigger an automatic check on backend startup) that ensures two local compiler directories exist inside ./compilers/:
+
+
+./compilers/neutrino cloned from [https://github.com/secretcrew2/neutrino.git](https://github.com/secretcrew2/neutrino.git) (for 9:16 vertical 1080x1920 videos)
+
+./compilers/positron cloned from [https://github.com/secretcrew2/positron.git](https://github.com/secretcrew2/positron.git) (for 16:9 widescreen 1920x1080 videos)
+
+If either folder does not exist locally, automatically run git clone into ./compilers/ and run npm install inside each cloned repo if a package.json is present.
+
+Also include a POST /api/sync-compilers endpoint (and a small "Sync Compilers" icon button in the drop modal) to clone or git pull updates for both repos on demand.
+2. Local Backend Compilation Endpoint (POST /api/compile on port 4000):
+
+
+Accept multipart/form-data with:
+
+
+compiler: "neutrino" or "positron"
+
+scene: scene.mjs
+
+subtitles: subtitles.srt
+
+voiceover: any audio file (.mp3, .wav, .m4a, .ogg, etc.)
+
+Create a clean job workspace ./workspaces/<jobId>/, write scene.mjs, subtitles.srt, and assets/voiceover.<original_ext>, and run the selected compiler from ./compilers/neutrino or ./compilers/positron inside that workspace.
+
+Serve ./workspaces statically so the frontend can load either the rendered .mp4 or compiled HyperFrames index.html.
+
+Return JSON: { "previewUrl": "...", "type": "mp4" | "html", "aspectRatio": "9:16" | "16:9" }.
+3. Stage-Only React Frontend (Preview Only):
+
+
+Display a minimal centered drag-and-drop overlay initially (re-openable anytime by pressing U or clicking a subtle auto-hiding corner button) with a toggle between neutrino (9:16) and positron (16:9).
+
+Support dropping scene.mjs, subtitles.srt, and the audio file together (or an entire folder), automatically matching files by name/extension and sending them to http://localhost:4000/api/compile.
+
+Once compiled, hide all upload UI and render only the centered preview stage scaled cleanly to fit the browser viewport without cropping or scrollbars:
+
+
+For mp4: render a clean <video src={previewUrl} controls autoPlay loop playsInline /> locked to 9:16 or 16:9.
+
+For html: render a borderless <iframe src={previewUrl} /> locked to 1080x1920 (9:16) or 1920x1080 (16:9) and scaled proportionally via CSS transform so only the video canvas appears.
+
+Add an "dev:all" script in package.json (using concurrently) so running one command starts both the Express compiler server and the Vite React app locally, and include a concise README.md with setup instructions. You can hotlink images from the html

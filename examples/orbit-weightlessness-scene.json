@@ -1,0 +1,30 @@
+{
+  "title": "WHY ASTRONAUTS FLOAT IN ORBIT",
+  "domain": "ORBITAL MECHANICS",
+  "audio": "assets/voiceover.wav",
+  "keywords": ["gravity", "free fall", "orbit", "weightless"],
+  "grid": { "ox": 160, "oy": 860, "sx": 14, "sy": 14 },
+  "axes": false,
+  "duration": 24,
+  "steps": [
+    { "at": 0, "title": "EARTH'S GRAVITY REACHES THE STATION", "equation": "F_g = \\frac{GMm}{r^2}" },
+    { "at": 5, "title": "THE STATION IS ALWAYS FALLING", "equation": "a_g = \\frac{GM}{r^2}" },
+    { "at": 11, "title": "SIDEWAYS SPEED MAKES IT MISS EARTH", "equation": "v_{orb} \\perp F_g" },
+    { "at": 17, "title": "ASTRONAUTS AND STATION FALL TOGETHER", "equation": "a_{astronaut} = a_{station}" },
+    { "at": 21, "title": "THAT SHARED FALL FEELS WEIGHTLESS", "equation": "N \\approx 0" }
+  ],
+  "elements": [
+    { "id": "earth", "type": "node", "pos": [20, 24], "r": 78, "fill": "#2563EB", "stroke": "#38BDF8", "simpleDot": true, "at": 0.2 },
+    { "id": "earth-label", "type": "label", "pos": [20, 24], "color": "chalk", "text": "EARTH", "at": 0.5 },
+    { "id": "orbit-ring", "type": "arc", "center": [20, 24], "radiusPx": 220, "startAngle": 0, "endAngle": 359.9, "color": "muted", "at": 0.4, "duration": 0.8 },
+    { "id": "station", "type": "node", "pos": [35.7, 24], "r": 18, "fill": "#F8FAFC", "stroke": "#38BDF8", "simpleDot": true, "pulseRing": true, "at": 1.2 },
+    { "id": "station-label", "type": "label", "pos": [35.7, 27], "color": "cyan", "text": "SPACE STATION", "at": 1.4 },
+    { "id": "gravity-arrow", "type": "arrow", "from": [35.7, 24], "to": [30.5, 24], "color": "amber", "width": 4, "headLen": 18, "halfWidth": 9, "at": 5.2, "duration": 0.7 },
+    { "id": "gravity-label", "type": "label", "pos": [32.5, 26], "color": "amber", "latex": "F_g", "at": 5.6 },
+    { "id": "velocity-arrow", "type": "arrow", "from": [35.7, 24], "to": [35.7, 29.4], "color": "cyan", "width": 4, "headLen": 18, "halfWidth": 9, "at": 11.2, "duration": 0.7 },
+    { "id": "velocity-label", "type": "label", "pos": [37, 28], "color": "cyan", "latex": "v", "at": 11.5 },
+    { "id": "astronaut", "type": "node", "pos": [35.7, 22.2], "r": 8, "fill": "#FBBF24", "stroke": "#FBBF24", "simpleDot": true, "pulseRing": true, "at": 17.2 },
+    { "id": "shared-fall-label", "type": "label", "unit": "px", "pos": [540, 410], "align": "center", "color": "chalk", "text": "STATION + ASTRONAUT\nACCELERATE TOGETHER", "at": 18 },
+    { "id": "weightless-label", "type": "label", "unit": "px", "pos": [540, 490], "align": "center", "color": "amber", "text": "NO FLOOR PUSH = WEIGHTLESS FEELING", "at": 21.2 }
+  ]
+}

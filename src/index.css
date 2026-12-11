@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-light-primary: #000000;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #1B1B1E;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #0051D5;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #EEF0FF;
+  --color-light-on-secondary-container: #002A78;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FFFFFF;
+  --color-light-on-background: #1A1C1C;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-dim: #F3F3F4;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F8F8F9;
+  --color-light-surface-container: #F3F3F4;
+  --color-light-surface-container-high: #EEEEEE;
+  --color-light-surface-container-highest: #E2E2E2;
+  --color-light-on-surface: #1A1C1C;
+  --color-light-on-surface-variant: #47464B;
+  --color-light-outline: #77767B;
+  --color-light-outline-variant: #E2E2E2;
+  --color-light-inverse-surface: #1A1C1C;
+  --color-light-inverse-on-surface: #FFFFFF;
+  --font-display: "Archivo", sans-serif;
+  --font-headline: "Archivo", sans-serif;
+  --font-title: "Commissioner", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Commissioner", sans-serif;
+  --font-code: "Source Code Pro", monospace;
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
+}
+
+.text-display-md { font-size: 36px; line-height: 42px; letter-spacing: -0.5px; font-weight: 600; }
+.text-headline-lg { font-size: 22px; line-height: 28px; letter-spacing: -0.2px; font-weight: 600; }
+.text-headline-sm { font-size: 16px; line-height: 22px; letter-spacing: -0.1px; font-weight: 600; }
+.text-title-md { font-size: 14px; line-height: 20px; font-weight: 600; }
+.text-body-md { font-size: 14px; line-height: 20px; font-weight: 400; }
+.text-body-sm { font-size: 12px; line-height: 18px; font-weight: 400; }
+.text-label-lg { font-size: 13px; line-height: 18px; font-weight: 500; }
+.text-label-sm { font-size: 11px; line-height: 14px; letter-spacing: 0.2px; font-weight: 500; }
+.text-code-md { font-size: 13px; line-height: 21px; font-weight: 400; }
+.text-code-sm { font-size: 12px; line-height: 18px; font-weight: 400; }
+
+.compiled-artifact-canvas {
+  position: relative;
+  display: flex;
+  max-height: 460px;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--color-light-outline-variant);
+  border-radius: 6px;
+  background: #0b0b0f;
+}
+
+.compiled-artifact-video { width: 100%; height: 100%; object-fit: contain; }
+.compiled-artifact-frame { position: absolute; inset: 0 auto auto 0; max-width: none; border: 0; transform-origin: top left; }
+.compiled-preview-state {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: #0b0b0f;
+  color: #f8fafc;
+}
+.compiled-preview-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(248, 250, 252, 0.28);
+  border-top-color: #38bdf8;
+  border-radius: 9999px;
+  animation: compiled-preview-spin 0.8s linear infinite;
+}
+@keyframes compiled-preview-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1023px) {
+  .compiled-artifact-canvas { max-height: min(460px, 85vw); }
+}
