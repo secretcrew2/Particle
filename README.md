@@ -18,7 +18,7 @@ The app can run as one Node web service. `npm run build` creates the React front
 
 ### Push to GitHub
 
-This working folder currently has no Git repository initialized. Create an empty GitHub repository, then in the project folder:
+Create an empty GitHub repository, then from the project folder. If you are starting from a copy without Git metadata, initialize it first:
 
 ```sh
 git init -b main
